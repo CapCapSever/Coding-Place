@@ -4,11 +4,11 @@
 #include <vector>
 
 struct adjList{
-    int num;
+    int numVertices = 0; //this using 1-based system
     std::vector<std::vector<int>> adj; 
 };
 
-void addEdge(adjList& list);
+void addEdge(adjList& list, int index, int value);
 void print(const adjList& list);
 
 #endif

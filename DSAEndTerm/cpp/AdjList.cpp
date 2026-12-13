@@ -4,8 +4,10 @@
 
 void addEdge(adjList& list, int index, int value){
     int temp = (index>value)? index : value;
-    if(temp > list.num) list.adj.resize(temp);
-
+    if(temp+1 > list.numVertices){
+        list.adj.resize(temp+1);
+        list.numVertices = temp+1;
+    }
     //Need error handling for negative index/value
 
     list.adj[index].push_back(value);
