@@ -2,18 +2,25 @@
 
 #include <iostream>
 
-void addEdge(adjList& list, int index, int value){
+void addEdge(adjList& list, int index, int value, bool directed){
 
-    //Need error handling for negative index/value
+    //Need exception handling for negative index/value
 
-    int temp = (index>value)? index : value;
+    //Check if there r enough edge already
+    int temp;
+    if(!directed){
+        temp = (index>value)? index : value;}
+    else temp = index;
+
     if(temp+1 > list.numVertices){
         list.adj.resize(temp+1);
         list.numVertices = temp+1;
     }
-
+    //~~~~~~~~~
     list.adj[index].push_back(value);
-    list.adj[value].push_back(index); //for undirect graph
+    if (!directed){
+        list.adj[value].push_back(index);} 
+        //for undirect graph, 2-way route counted also.
 }
 
 void print(const adjList& list){
