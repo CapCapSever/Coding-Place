@@ -13,7 +13,7 @@ struct adjList{
     std::vector<std::vector<weight>> adj; 
 };
 
-void addEdge(adjList& list, int index, int value, bool directed, int pay);
+void addEdge(adjList& list, int thisVer, int standBy, bool directed, int pay);
 void print(const adjList& list);
 
 #endif
