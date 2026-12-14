@@ -1,26 +1,27 @@
+//Note: Vertices will be called ver
 #include "../lib/AdjList.hpp"
 
 #include <iostream>
 
-void addEdge(adjList& list, int index, int value, bool directed){
+void addEdge(adjList& list, int thisVer, int standBy, bool directed, int pay){
 
-    //Need exception handling for negative index/value
+    //TODO: Need exception handling for negative index/value
 
     //Check if there r enough edge already
-    int temp;
-    if(!directed){
-        temp = (index>value)? index : value;}
-    else temp = index;
+    int temp = (thisVer>standBy)? thisVer : standBy;
 
     if(temp+1 > list.numVertices){
         list.adj.resize(temp+1);
         list.numVertices = temp+1;
     }
     //~~~~~~~~~
-    list.adj[index].push_back(value);
+    weight work{standBy, pay}; 
+    //This will save what ver next to it and cost of it
+    list.adj[thisVer].push_back(work);
     if (!directed){
-        list.adj[value].push_back(index);} 
-        //for undirect graph, 2-way route counted also.
+        work.name = thisVer;
+        list.adj[standBy].push_back(work);
+    }
 }
 
 void print(const adjList& list){
@@ -34,7 +35,8 @@ void print(const adjList& list){
             std::cout << '-' << std::endl; continue;
         }
         for(int j = 0; j < list.adj[i].size(); j++){
-            std::cout << list.adj[i][j];
+            std::cout << list.adj[i][j].name 
+                << '(' << list.adj[i][j].cost << ')';
             if(j!=list.adj[i].size()-1) std::cout << ", ";
         }
         std::cout << std::endl;

@@ -8,7 +8,7 @@ struct adjList{
     std::vector<std::vector<int>> adj; 
 };
 
-void addEdge(adjList& list, int index, int value);
+void addEdge(adjList& list, int index, int value, bool directed);
 void print(const adjList& list);
 
 #endif
